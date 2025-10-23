@@ -9,3 +9,4 @@ Route::get('/', function () {
 Route::get('/todo', [TodoListController::class, 'index']);
 Route::post('/todo/simpan', [TodoListController::class, 'simpan']);
 Route::get('/todo/tambah', [TodoListController::class, 'tambah']);
+Route::delete('/hapus/{id}', [TodoListController::class, 'hapus']);

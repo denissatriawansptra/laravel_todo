@@ -31,6 +31,13 @@
         <td>{{$item->tugas}}</td>
         <td>{{$item->deadline}}</td>
         <td>{{$item->status}}</td>
-        
+        <td>
+            <a href="/form_edit/{{ $item->id}}">edit</a>
+            <form action="/hapus/{{ $item->id}}" method="POST" style="display: inline;">
+                @csrf
+                @method('DELETE')
+        <button type="submit">delete</button>
+            </form>
+        </td>
     </tr>
     @endforeach

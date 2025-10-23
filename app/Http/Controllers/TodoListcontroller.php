@@ -20,6 +20,13 @@ class TodoListcontroller extends Controller
     {
       return view('todo.form_tambah'); 
     }
+    public function hapus($id)
+     {
+      $todo =TodoList::findOrFail($id);
+      $todo->delete();
+
+      return redirect('/todo');
+    }
     public function simpan(Request $request)
 
     {
@@ -37,4 +44,5 @@ class TodoListcontroller extends Controller
      ]);
      return redirect('/todo');
     }
+    
 }
